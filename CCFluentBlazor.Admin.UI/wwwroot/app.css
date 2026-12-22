@@ -99,3 +99,24 @@ h6, .sample-h6 { font-size: var(--cc-h6-font-size); }
     .ui-logo { width: 3rem; height: 3rem; }
     .sample-swatches { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
 }
+
+/* A native link styled as the primary action preserves link semantics for sign-in. */
+.ui-content a.ui-sign-in-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: .35rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--borderRadiusMedium, 5px);
+    background: var(--colorBrandBackground, var(--cc-blue));
+    color: var(--colorNeutralForegroundOnBrand, var(--cc-white));
+    font-weight: var(--cc-button-weight);
+    text-decoration: none;
+}
+.ui-content a.ui-sign-in-button:hover {
+    background: var(--colorBrandBackgroundHover, var(--cc-blue-accent-01));
+}
+.ui-content a.ui-sign-in-button:active {
+    background: var(--colorBrandBackgroundPressed, var(--cc-dark-blue));
+}
