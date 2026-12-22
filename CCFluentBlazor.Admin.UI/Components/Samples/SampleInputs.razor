@@ -23,8 +23,8 @@
             <FluentCheckbox Value="true" Label="Disabled checkbox" Disabled="true" />
         </div>
         <FluentRadioGroup @bind-Value="_radio" Label="Radio options">
-            <FluentRadio Value="@("Option A")">Option A</FluentRadio>
-            <FluentRadio Value="@("Option B")">Option B</FluentRadio>
+            <FluentRadio Value="@("Option A")" role="radio" aria-checked="@(_radio == "Option A" ? "true" : "false")">Option A</FluentRadio>
+            <FluentRadio Value="@("Option B")" role="radio" aria-checked="@(_radio == "Option B" ? "true" : "false")">Option B</FluentRadio>
         </FluentRadioGroup>
         <FluentSwitch @bind-Value="_enabled" Label="Switch" />
     </div>
