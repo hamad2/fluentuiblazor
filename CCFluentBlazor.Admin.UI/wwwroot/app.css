@@ -39,34 +39,8 @@ a { color: var(--cc-blue, #0645ad); }
 .ui-header :focus-visible, .ui-footer :focus-visible { outline-color: var(--cc-white, #fff); }
 .skip-link { position: absolute; z-index: 2000; left: .5rem; top: -5rem; padding: .5rem; background: #fff; color: #0645ad; }
 .skip-link:focus { top: .5rem; }
-/* Fluent v5 design tokens mapped to the shared county brand. */
+/* County typography is also used during prerendering. Fluent control tokens are supplied by UiTheme. */
 html.cc-branded body {
-    --fontFamilyBase: var(--cc-font-family);
-    --fontWeightRegular: var(--cc-body-weight);
-    --fontWeightSemibold: var(--cc-button-weight);
-    --colorBrandBackground: var(--cc-blue);
-    --colorBrandBackgroundHover: var(--cc-blue-accent-01);
-    --colorBrandBackgroundPressed: var(--cc-dark-blue);
-    --colorBrandBackgroundSelected: var(--cc-nav-blue);
-    --colorBrandForeground1: var(--cc-blue);
-    --colorBrandForeground2: var(--cc-dark-blue);
-    --colorBrandForegroundLink: var(--cc-link);
-    --colorBrandForegroundLinkHover: var(--cc-blue);
-    --colorBrandForegroundLinkPressed: var(--cc-dark-blue);
-    --colorBrandStroke1: var(--cc-blue);
-    --colorCompoundBrandBackground: var(--cc-blue);
-    --colorCompoundBrandBackgroundHover: var(--cc-blue-accent-01);
-    --colorCompoundBrandBackgroundPressed: var(--cc-dark-blue);
-    --colorCompoundBrandForeground1: var(--cc-blue);
-    --colorCompoundBrandStroke: var(--cc-blue);
-    --colorNeutralBackground1: var(--cc-white);
-    --colorNeutralBackground2: var(--cc-light-grey);
-    --colorNeutralForeground1: var(--cc-standard-text);
-    --colorNeutralForeground2: var(--cc-dark-grey);
-    --colorNeutralStroke1: var(--cc-control-border);
-    --colorNeutralStroke2: var(--cc-panel-border);
-    --colorStrokeFocus2: var(--cc-blue);
-    --borderRadiusMedium: 5px;
     font-family: var(--cc-font-family);
     font-size: var(--cc-body1-font-size);
     line-height: var(--cc-body-line-height);

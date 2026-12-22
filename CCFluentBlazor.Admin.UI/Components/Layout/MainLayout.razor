@@ -1,5 +1,6 @@
 @inherits LayoutComponentBase
 @inject NavigationManager Navigation
+@inject IThemeService ThemeService
 
 
 <div class="ui-shell">
@@ -48,3 +49,11 @@
 
 @* Add all FluentUI Blazor Providers *@
 <FluentProviders />
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await UiTheme.ApplyAsync(ThemeService);
+    }
+}
