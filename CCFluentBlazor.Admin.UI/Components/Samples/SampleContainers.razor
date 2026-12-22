@@ -1,0 +1,35 @@
+<MudStack Spacing="2">
+    <MudText Typo="Typo.h2" HtmlTag="h2">Containers</MudText>
+    <MudGrid Spacing="2">
+        <MudItem xs="12" sm="6">
+            <MudPaper Outlined="true" Class="pa-4">
+                <MudText Typo="Typo.h3" HtmlTag="h3">Paper</MudText>
+                <MudText Typo="Typo.body2">Example outlined surface.</MudText>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6">
+            <MudCard>
+                <MudCardContent>
+                    <MudText Typo="Typo.h3" HtmlTag="h3">Card</MudText>
+                    <MudText Typo="Typo.body2">Example card content.</MudText>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Text" Color="Color.Primary">Details</MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+    <MudTabs>
+        <MudTabPanel Text="First tab">
+            <MudText Class="pa-3">First tab content.</MudText>
+        </MudTabPanel>
+        <MudTabPanel Text="Second tab">
+            <MudText Class="pa-3">Second tab content.</MudText>
+        </MudTabPanel>
+    </MudTabs>
+    <MudExpansionPanels>
+        <MudExpansionPanel Text="Expansion panel">
+            <MudText Typo="Typo.body2">Example expanded content.</MudText>
+        </MudExpansionPanel>
+    </MudExpansionPanels>
+</MudStack>

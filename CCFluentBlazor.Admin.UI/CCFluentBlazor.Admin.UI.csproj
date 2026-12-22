@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InjectioName>AttributedServices</InjectioName>
+    <UserSecretsId>69208c0e-5599-49dc-8e67-c1ab1c248b7d</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="InjectioName" />
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components" Version="5.1.0" />
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="5.1.0" />
+    <PackageReference Include="Injectio" Version="6.3.0" PrivateAssets="all" />
+    <PackageReference Include="CCSecretsManager.Library" Version="3.0.2" />
+    <PackageReference Include="CCSystemStatus" Version="3.0.2" />
+    <PackageReference Include="CollinCounty.Serilog" Version="3.0.1" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../CCFluentBlazor.Branding/CCFluentBlazor.Branding.csproj" />
+  </ItemGroup>
+</Project>
+

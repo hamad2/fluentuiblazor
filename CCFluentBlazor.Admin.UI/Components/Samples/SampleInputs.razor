@@ -1,0 +1,87 @@
+<MudStack Spacing="2">
+    <MudText Typo="Typo.h2" HtmlTag="h2">Input controls</MudText>
+    <MudGrid Spacing="3">
+        <MudItem xs="12" sm="6" md="4">
+            <MudTextField T="string" Label="Text field" Variant="Variant.Outlined" @bind-Value="_name" HelperText="Example helper text" Clearable="true" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudNumericField T="int" Label="Numeric field" Variant="Variant.Outlined" @bind-Value="_quantity" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudSelect T="string" Label="Select" Variant="Variant.Outlined" @bind-Value="_category">
+                @foreach (var option in Categories)
+                {
+                    <MudSelectItem T="string" Value="@option">@option</MudSelectItem>
+                }
+            </MudSelect>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudAutocomplete T="string" Label="Autocomplete" Variant="Variant.Outlined" @bind-Value="_selection" SearchFunc="SearchCategories" Clearable="true" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudDatePicker Label="Date picker" Variant="Variant.Outlined" @bind-Date="_date" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudTextField T="string" Label="Multiline field" Variant="Variant.Outlined" Lines="2" @bind-Value="_description" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudTextField T="string" Label="Required field" Variant="Variant.Outlined" Required="true" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudTextField T="string" Label="Invalid field" Variant="Variant.Outlined" Value="@("Invalid value")" Error="true" ErrorText="Enter a valid value." />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudTextField T="string" Label="Disabled" Variant="Variant.Outlined" Value="@("Unavailable")" Disabled="true" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudTextField T="string" Label="Read-only" Variant="Variant.Outlined" Value="@("Reference value")" ReadOnly="true" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudTextField T="string" Label="Filled variant" Variant="Variant.Filled" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudTextField T="string" Label="Text variant" Variant="Variant.Text" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudCheckBox T="bool" @bind-Value="_checked" Label="Checkbox" Color="Color.Primary" />
+            <MudCheckBox T="bool" Value="true" Label="Disabled checkbox" Disabled="true" />
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudRadioGroup T="string" @bind-Value="_radio">
+                <MudRadio T="string" Value="@("Option A")" Color="Color.Primary">Option A</MudRadio>
+                <MudRadio T="string" Value="@("Option B")" Color="Color.Primary">Option B</MudRadio>
+            </MudRadioGroup>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="4">
+            <MudSwitch T="bool" @bind-Value="_enabled" Color="Color.Primary" Label="Switch" />
+        </MudItem>
+    </MudGrid>
+</MudStack>
+
+@code {
+    private static readonly string[] Categories = ["General", "Administrative", "Public"];
+
+    private string _name = "Sample record";
+    private int _quantity = 10;
+    private string _category = Categories[0];
+    private string? _selection;
+    private DateTime? _date = new DateTime(2026, 1, 15);
+    private string _description = "Sample multiline text.";
+    private bool _checked = true;
+    private string _radio = "Option A";
+    private bool _enabled = true;
+
+    private static Task<IEnumerable<string>> SearchCategories(
+        string? value,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        IEnumerable<string> matches = string.IsNullOrWhiteSpace(value)
+            ? Categories
+            : Categories.Where(category =>
+                category.Contains(value, StringComparison.OrdinalIgnoreCase));
+
+        return Task.FromResult(matches);
+    }
+}

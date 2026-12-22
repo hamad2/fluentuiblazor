@@ -1,0 +1,97 @@
+/* Application-owned layout. Shared branding tokens are used when available. */
+html {
+    color-scheme: light;
+    font-size: 100%;
+    font-family: var(--cc-font-family, system-ui, sans-serif);
+    color: var(--cc-standard-text, #202020);
+    background: var(--cc-light-grey, #fff);
+}
+body { margin: 0; }
+.ui-shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.ui-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap; padding: 1rem 1.5rem;
+    background: var(--cc-header-blue, #343a40); color: var(--cc-white, #fff);
+}
+.ui-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; color: inherit; text-decoration: none; }
+.ui-logo { width: 4rem; height: 4rem; object-fit: contain; flex: 0 0 auto; }
+.ui-brand-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ui-title { font-size: 1.25rem; font-weight: var(--cc-heading-weight, 600); }
+.ui-subtitle { font-size: .875rem; }
+.ui-auth { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; overflow-wrap: anywhere; }
+.ui-auth form { margin: 0; }
+.ui-auth a { color: inherit; text-decoration: underline; }
+.ui-auth button { color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 5px; padding: .35rem .65rem; cursor: pointer; font: inherit; }
+.ui-footer a { color: inherit; text-decoration: underline; }
+.ui-content { flex: 1 0 auto; min-width: 0; padding: 1rem 1.5rem; }
+.ui-footer {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: .625rem; min-height: 3rem; padding: .625rem 1.5rem;
+    color: var(--cc-white, #fff); background: var(--cc-dark-blue, #343a40);
+    border-top: .1875rem solid var(--cc-yellow-accent, #aaa); font-size: var(--cc-caption-font-size, .78rem);
+}
+.ui-footer-meta, .ui-footer-links {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: .375rem .875rem; min-width: 0; overflow-wrap: anywhere;
+}
+a { color: var(--cc-blue, #0645ad); }
+:focus-visible { outline: 3px solid var(--cc-blue, #075985); outline-offset: 3px; }
+.ui-header :focus-visible, .ui-footer :focus-visible { outline-color: var(--cc-white, #fff); }
+.skip-link { position: absolute; z-index: 2000; left: .5rem; top: -5rem; padding: .5rem; background: #fff; color: #0645ad; }
+.skip-link:focus { top: .5rem; }
+/* County-specific application styles; a standalone UI keeps the default MudBlazor theme. */
+html.cc-branded body {
+    font-family: var(--cc-font-family);
+    font-size: var(--cc-body1-font-size);
+    font-weight: var(--cc-body-weight);
+    line-height: var(--cc-body-line-height);
+    color: var(--cc-standard-text);
+}
+
+html.cc-branded :where(h1, h2, h3, h4, h5, h6):not(.mud-typography) {
+    font-family: var(--cc-font-family);
+    font-weight: var(--cc-heading-weight);
+    line-height: var(--cc-heading-line-height);
+}
+html.cc-branded :where(h1:not(.mud-typography)) { font-size: var(--cc-h1-font-size); }
+html.cc-branded :where(h2:not(.mud-typography)) { font-size: var(--cc-h2-font-size); }
+html.cc-branded :where(h3:not(.mud-typography)) { font-size: var(--cc-h3-font-size); }
+html.cc-branded :where(h4:not(.mud-typography)) { font-size: var(--cc-h4-font-size); }
+html.cc-branded :where(h5:not(.mud-typography)) { font-size: var(--cc-h5-font-size); }
+html.cc-branded :where(h6:not(.mud-typography)) { font-size: var(--cc-h6-font-size); }
+html.cc-branded :where(h1, .mud-typography-h1) { color: var(--cc-dark-blue); }
+
+html.cc-branded .ui-content :where(a[href]:not([class]), a.mud-link.mud-primary-text, a.cc-content-link) {
+    color: var(--cc-link);
+    text-decoration: underline;
+}
+html.cc-branded .ui-content :where(a[href]:not([class]), a.mud-link.mud-primary-text, a.cc-content-link):visited {
+    color: var(--cc-visited-link);
+}
+html.cc-branded .ui-content :where(a[href]:not([class]), a.mud-link.mud-primary-text, a.cc-content-link):hover {
+    color: var(--cc-blue);
+}
+
+/* MudBlazor's primary text utility may use !important. Restrict the override
+   to ordinary primary MudLink components, not buttons or other semantic colors. */
+html.cc-branded .ui-content a.mud-link.mud-primary-text {
+    color: var(--cc-link) !important;
+}
+html.cc-branded .ui-content a.mud-link.mud-primary-text:visited {
+    color: var(--cc-visited-link) !important;
+}
+html.cc-branded .ui-content a.mud-link.mud-primary-text:hover {
+    color: var(--cc-blue) !important;
+}
+
+/* Use the theme's table palette; only the header treatment needs a CSS rule. */
+html.cc-branded .mud-table-head th.mud-table-cell {
+    background-color: var(--cc-light-grey);
+    color: var(--cc-standard-text);
+    font-weight: var(--cc-button-weight);
+}
+
+@media (max-width: 600px) {
+    .ui-header, .ui-content, .ui-footer { padding-inline: 1rem; }
+    .ui-logo { width: 3rem; height: 3rem; }
+}

@@ -1,0 +1,28 @@
+<MudStack Spacing="2">
+    <MudText Typo="Typo.h2" HtmlTag="h2">Buttons and icons</MudText>
+    @foreach (var variant in Variants)
+    {
+        <MudText Typo="Typo.subtitle2">@variant</MudText>
+        <div class="d-flex flex-wrap gap-2">
+            @foreach (var color in Colors)
+            {
+                <MudButton Variant="@variant" Color="@color">@color</MudButton>
+            }
+            <MudButton Variant="@variant" Disabled="true">Disabled</MudButton>
+        </div>
+    }
+    <MudText Typo="Typo.subtitle2">Icons and sizes</MudText>
+    <div class="d-flex flex-wrap align-center gap-2">
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small" StartIcon="@Icons.Material.Filled.Add">Small</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Save">Save</MudButton>
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large">Large</MudButton>
+        <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" aria-label="Sample edit button" />
+        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" aria-label="Sample delete button" />
+        <MudIconButton Icon="@Icons.Material.Filled.Edit" Disabled="true" aria-label="Disabled edit button" />
+    </div>
+</MudStack>
+
+@code {
+    private static readonly Variant[] Variants = [Variant.Filled, Variant.Outlined, Variant.Text];
+    private static readonly Color[] Colors = [Color.Primary, Color.Secondary, Color.Success, Color.Warning, Color.Error, Color.Info];
+}

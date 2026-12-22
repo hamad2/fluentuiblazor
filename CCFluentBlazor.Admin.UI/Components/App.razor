@@ -1,0 +1,20 @@
+@inject NavigationManager Navigation
+
+<!DOCTYPE html>
+<html lang="en" class="cc-branded">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="@Navigation.BaseUri" />
+    <link rel="stylesheet" href="@Assets["_content/Microsoft.FluentUI.AspNetCore.Components/Microsoft.FluentUI.AspNetCore.Components.bundle.scp.css"]" />
+    <BrandingStyles />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="icon" type="image/x-icon" href="@Assets["branding/images/favicon.ico"]" />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+<body>
+    <Routes @rendermode="InteractiveServer" />
+   
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+@namespace CCFluentBlazor.Branding
+
+@* Render once in the consuming application's head to load county-hosted fonts and expose branding tokens. *@
+<link rel="stylesheet" href="@CountyTypography.FontStylesheetUrl" />
+<style>
+    :root {
+        --cc-blue: @(CountyColors.Blue);
+        --cc-dark-blue: @(CountyColors.DarkBlue);
+        --cc-nav-blue: @(CountyColors.NavigationBlue);
+        --cc-header-blue: @(CountyColors.HeaderBlue);
+        --cc-blue-accent-01: @(CountyColors.BlueAccent01);
+        --cc-blue-accent-02: @(CountyColors.BlueAccent02);
+        --cc-red: @(CountyColors.Red);
+        --cc-dark-red: @(CountyColors.DarkRed);
+        --cc-yellow-accent: @(CountyColors.YellowAccent);
+        --cc-standard-text: @(CountyColors.StandardText);
+        --cc-dark-grey: @(CountyColors.DarkGrey);
+        --cc-medium-grey: @(CountyColors.MediumGrey);
+        --cc-light-grey: @(CountyColors.LightGrey);
+        --cc-panel-background: @(CountyColors.PanelBackground);
+        --cc-panel-border: @(CountyColors.PanelBorder);
+        --cc-link: @(CountyColors.Link);
+        --cc-visited-link: @(CountyColors.VisitedLink);
+        --cc-control-border: @(CountyColors.ControlBorder);
+        --cc-white: @(CountyColors.White);
+        --cc-success: @(CountyColors.Success);
+        --cc-warning: @(CountyColors.Warning);
+        --cc-error: @(CountyColors.Error);
+        --cc-info: @(CountyColors.Information);
+        --cc-font-family: @(CountyTypography.CssFontFamily);
+        --cc-heading-weight: @(CountyTypography.HeadingWeight);
+        --cc-heading-line-height: @(CountyTypography.HeadingLineHeight);
+        --cc-h1-font-size: @(CountyTypography.H1FontSize);
+        --cc-h2-font-size: @(CountyTypography.H2FontSize);
+        --cc-h3-font-size: @(CountyTypography.H3FontSize);
+        --cc-h4-font-size: @(CountyTypography.H4FontSize);
+        --cc-h5-font-size: @(CountyTypography.H5FontSize);
+        --cc-h6-font-size: @(CountyTypography.H6FontSize);
+        --cc-body-weight: @(CountyTypography.BodyWeight);
+        --cc-body-line-height: @(CountyTypography.BodyLineHeight);
+        --cc-body1-font-size: @(CountyTypography.Body1FontSize);
+        --cc-body2-font-size: @(CountyTypography.Body2FontSize);
+        --cc-caption-font-size: @(CountyTypography.CaptionFontSize);
+        --cc-button-weight: @(CountyTypography.ButtonWeight);
+    }
+</style>

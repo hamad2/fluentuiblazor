@@ -1,0 +1,35 @@
+@inject IReleaseVersionProvider ReleaseVersion
+@inject IApiVersionProvider ApiVersion
+@inject ILogger<VersionFooter> Logger
+
+<footer class="ui-footer">
+    <div class="ui-footer-meta">
+        <span>&copy; @DateTime.Today.Year Collin County</span>
+        <span>CCFluentBlazor.Public.UI</span>
+        <span>UI Version @ReleaseVersion.GetReleaseVersion()</span>
+        <span>API Version @_apiVersion</span>
+    </div>
+    <div class="ui-footer-links">
+        <a href="https://www.collincountytx.gov/government">About</a>
+        <a href="https://www.collincountytx.gov/privacy">Privacy &amp; Accessibility</a>
+    </div>
+</footer>
+
+@code {
+    private string _apiVersion = "Unavailable";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _apiVersion = await ApiVersion.GetReleaseVersionAsync();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
+        {
+            // No credential details in the log or UI.
+            Logger.LogWarning("Unable to retrieve the API version.");
+        }
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="CCFluentBlazor.Admin.UI/CCFluentBlazor.Admin.UI.csproj" Id="281b1335-ed20-419f-a3bf-ce858f8ad102" />
+  <Project Path="CCFluentBlazor.Api/CCFluentBlazor.Api.csproj" />
+  <Project Path="CCFluentBlazor.Branding/CCFluentBlazor.Branding.csproj" />
+  <Project Path="CCFluentBlazor.Public.UI/CCFluentBlazor.Public.UI.csproj" Id="fc94e976-61e6-4caf-a29a-326f8287ed6d" />
+  <Project Path="CCFluentBlazor.Shared/CCFluentBlazor.Shared.csproj" Id="c51c10a2-e122-4ee6-9c11-8dbe830f0c01" />
+  <Project Path="CCFluentBlazor.UnitTests.Admin.UI/CCFluentBlazor.UnitTests.Admin.UI.csproj" Id="4e7e3872-043f-4eb7-b2f1-0ffbb69f88c4" />
+  <Project Path="CCFluentBlazor.UnitTests.Api/CCFluentBlazor.UnitTests.Api.csproj" Id="ca1d25f3-5130-4334-bd03-ac0dbcecbed7" />
+  <Project Path="CCFluentBlazor.UnitTests.Public.UI/CCFluentBlazor.UnitTests.Public.UI.csproj" Id="83ca09ff-4930-4fcd-bb0d-272cba4ae5a7" />
+</Solution>

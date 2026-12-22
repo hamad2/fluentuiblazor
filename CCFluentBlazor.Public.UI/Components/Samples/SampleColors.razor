@@ -1,0 +1,76 @@
+<MudStack Spacing="3">
+    <MudText Typo="Typo.h2" HtmlTag="h2">Colors</MudText>
+    <MudText Typo="Typo.subtitle1">Effective MudBlazor palette</MudText>
+    <MudGrid Spacing="2">
+        @foreach (var (label, token) in ThemeColors)
+        {
+            <MudItem xs="6" sm="4" md="3" lg="2">
+                <MudPaper Outlined="true" Class="pa-2">
+                    <div style="@SwatchStyle(token)"></div>
+                    <MudText Typo="Typo.body2">@label</MudText>
+                </MudPaper>
+            </MudItem>
+        }
+    </MudGrid>
+    <MudText Typo="Typo.subtitle1">Shared branding palette</MudText>
+    <MudText Typo="Typo.caption">Hatched swatches indicate that the branding token has not been defined or loaded.</MudText>
+    <MudGrid Spacing="2">
+        @foreach (var (label, token) in BrandingColors)
+        {
+            <MudItem xs="6" sm="4" md="3" lg="2">
+                <MudPaper Outlined="true" Class="pa-2">
+                    <div style="@SwatchStyle(token)"></div>
+                    <MudText Typo="Typo.body2">@label</MudText>
+                </MudPaper>
+            </MudItem>
+        }
+    </MudGrid>
+</MudStack>
+
+@code {
+    private static readonly (string Label, string Token)[] ThemeColors =
+    [
+        ("Primary", "--mud-palette-primary"),
+        ("Secondary", "--mud-palette-secondary"),
+        ("Success", "--mud-palette-success"),
+        ("Warning", "--mud-palette-warning"),
+        ("Error", "--mud-palette-error"),
+        ("Info", "--mud-palette-info"),
+        ("Dark", "--mud-palette-dark"),
+        ("Surface", "--mud-palette-surface"),
+        ("Background", "--mud-palette-background"),
+        ("Primary text", "--mud-palette-text-primary"),
+        ("Secondary text", "--mud-palette-text-secondary"),
+        ("App bar", "--mud-palette-appbar-background")
+    ];
+
+    private static readonly (string Label, string Token)[] BrandingColors =
+    [
+        ("County blue", "--cc-blue"),
+        ("Dark blue", "--cc-dark-blue"),
+        ("Navigation blue", "--cc-nav-blue"),
+        ("Header blue", "--cc-header-blue"),
+        ("Blue accent 01", "--cc-blue-accent-01"),
+        ("Blue accent 02", "--cc-blue-accent-02"),
+        ("County red", "--cc-red"),
+        ("Dark red", "--cc-dark-red"),
+        ("Yellow accent", "--cc-yellow-accent"),
+        ("Standard text", "--cc-standard-text"),
+        ("Dark grey", "--cc-dark-grey"),
+        ("Medium grey", "--cc-medium-grey"),
+        ("Light grey", "--cc-light-grey"),
+        ("Panel background", "--cc-panel-background"),
+        ("Panel border", "--cc-panel-border"),
+        ("Link", "--cc-link"),
+        ("Visited link", "--cc-visited-link"),
+        ("Control border", "--cc-control-border"),
+        ("White", "--cc-white"),
+        ("Success", "--cc-success"),
+        ("Warning", "--cc-warning"),
+        ("Error", "--cc-error"),
+        ("Info", "--cc-info")
+    ];
+
+    private static string SwatchStyle(string token) =>
+        $"height: 3rem; background: var({token}, repeating-linear-gradient(135deg, transparent 0 6px, var(--mud-palette-lines-default) 6px 7px)); border: 1px solid var(--mud-palette-lines-default);";
+}

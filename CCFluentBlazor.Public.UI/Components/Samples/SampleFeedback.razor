@@ -1,0 +1,32 @@
+@inject ISnackbar Snackbar
+
+<MudStack Spacing="2">
+    <MudText Typo="Typo.h2" HtmlTag="h2">Feedback</MudText>
+    <MudAlert Severity="Severity.Success" Variant="Variant.Outlined">Operation completed successfully.</MudAlert>
+    <MudAlert Severity="Severity.Info" Variant="Variant.Outlined">Additional information is available.</MudAlert>
+    <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined">Review the information before continuing.</MudAlert>
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined">An error occurred.</MudAlert>
+    <div class="d-flex flex-wrap gap-2">
+        <MudChip T="string" Color="Color.Success" Variant="Variant.Filled">Active</MudChip>
+        <MudChip T="string" Color="Color.Warning" Variant="Variant.Filled">Pending</MudChip>
+        <MudChip T="string" Color="Color.Error" Variant="Variant.Outlined">Failed</MudChip>
+        <MudChip T="string" Color="Color.Info" Variant="Variant.Outlined">Information</MudChip>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="ShowDialogAsync">Show dialog</MudButton>
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="ShowSnackbar">Show snackbar</MudButton>
+    </div>
+    <MudMessageBox @ref="_messageBox" Title="Sample dialog" Message="This dialog is a visual sample. No data is changed." YesText="OK" CancelText="Cancel" />
+</MudStack>
+
+@code {
+    private MudMessageBox? _messageBox;
+
+    private async Task ShowDialogAsync()
+    {
+        if (_messageBox is not null)
+            await _messageBox.ShowAsync();
+    }
+
+    private void ShowSnackbar() => Snackbar.Add("Sample notification.", Severity.Success);
+}

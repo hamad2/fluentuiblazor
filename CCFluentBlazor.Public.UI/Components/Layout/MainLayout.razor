@@ -1,0 +1,31 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+
+<MudThemeProvider Theme="@UiTheme.Theme" IsDarkMode="false" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div class="ui-shell">
+<a class="skip-link" href="@(Navigation.Uri.Split('#')[0] + "#main-content")">Skip to main content</a>
+<header class="ui-header">
+    <a class="ui-brand" href="">
+        <img src="@Assets["branding/images/CollinCounty-Seal.png"]" alt="Collin County seal" class="ui-logo" />
+        <span class="ui-brand-text">
+            <span class="ui-title">CCFluentBlazor.Public.UI</span>
+            <span class="ui-subtitle">Collin County</span>
+        </span>
+    </a>
+</header>
+<main id="main-content" class="ui-content" tabindex="-1">
+    <ErrorBoundary @key="Body">
+        <ChildContent>@Body</ChildContent>
+        <ErrorContent Context="error">
+            <h1>Application error</h1>
+            <p>An unexpected error occurred. Return to the home page to continue.</p>
+            <a href="" data-enhance-nav="false">Home</a>
+        </ErrorContent>
+    </ErrorBoundary>
+</main>
+<VersionFooter />
+</div>

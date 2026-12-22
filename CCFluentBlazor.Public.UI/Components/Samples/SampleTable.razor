@@ -1,0 +1,39 @@
+<MudStack Spacing="2">
+    <MudText Typo="Typo.h2" HtmlTag="h2">Table</MudText>
+    <MudTable T="SampleRow" Items="@Rows" Dense="true" Hover="true" Striped="true" RowsPerPage="3">
+        <HeaderContent>
+            <MudTh>ID</MudTh>
+            <MudTh>Name</MudTh>
+            <MudTh>Category</MudTh>
+            <MudTh>Status</MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="ID">@context.Id</MudTd>
+            <MudTd DataLabel="Name">@context.Name</MudTd>
+            <MudTd DataLabel="Category">@context.Category</MudTd>
+            <MudTd DataLabel="Status">
+                <MudChip T="string" Size="Size.Small" Color="@context.StatusColor">@context.Status</MudChip>
+            </MudTd>
+            <MudTd DataLabel="Actions">
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small">Details</MudButton>
+            </MudTd>
+        </RowTemplate>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="@(new[] { 3, 5, 10 })" />
+        </PagerContent>
+    </MudTable>
+</MudStack>
+
+@code {
+    private sealed record SampleRow(int Id, string Name, string Category, string Status, Color StatusColor);
+
+    private static readonly SampleRow[] Rows =
+    [
+        new(1001, "Sample record A", "Administrative", "Active", Color.Success),
+        new(1002, "Sample record B", "General", "Pending", Color.Warning),
+        new(1003, "Sample record C", "Public", "Inactive", Color.Default),
+        new(1004, "Sample record D", "General", "Error", Color.Error),
+        new(1005, "Sample record E", "Administrative", "Active", Color.Success)
+    ];
+}

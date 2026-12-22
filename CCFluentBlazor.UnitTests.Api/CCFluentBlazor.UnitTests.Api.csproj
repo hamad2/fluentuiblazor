@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<InjectioName>TestAttributedServices</InjectioName>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+		<IsTestProject>true</IsTestProject>
+	</PropertyGroup>
+	<ItemGroup>
+		<CompilerVisibleProperty Include="InjectioName" />
+		<PackageReference Include="Injectio" Version="6.3.0" PrivateAssets="all" />
+		<PackageReference Include="coverlet.MTP" Version="10.1.1" PrivateAssets="all" />
+		<PackageReference Include="Shouldly" Version="4.3.0" />
+		<PackageReference Include="xunit.v3.mtp-v2" Version="4.0.4" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.16" />
+	</ItemGroup>
+	<ItemGroup>
+		<Using Include="Xunit" />
+		<ProjectReference Include="..\CCFluentBlazor.Api\CCFluentBlazor.Api.csproj" />
+	</ItemGroup>
+</Project>
+

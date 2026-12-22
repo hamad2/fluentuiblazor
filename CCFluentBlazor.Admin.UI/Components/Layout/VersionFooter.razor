@@ -1,0 +1,46 @@
+@inject IReleaseVersionProvider ReleaseVersion
+@inject IApiVersionProvider ApiVersion
+@inject AuthenticationStateProvider AuthenticationState
+@inject ILogger<VersionFooter> Logger
+
+<footer class="ui-footer">
+    <div class="ui-footer-meta">
+        <span>&copy; @DateTime.Today.Year Collin County</span>
+        <span>CCFluentBlazor.Admin.UI</span>
+        <span>UI Version @ReleaseVersion.GetReleaseVersion()</span>
+        <AuthorizeView>
+            <Authorized>
+                <span>API Version @_apiVersion</span>
+            </Authorized>
+        </AuthorizeView>
+    </div>
+    <div class="ui-footer-links">
+        <a href="https://www.collincountytx.gov/government">About</a>
+        <a href="https://www.collincountytx.gov/privacy">Privacy &amp; Accessibility</a>
+    </div>
+</footer>
+
+@code {
+    private string _apiVersion = "Unavailable";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        var auth = await AuthenticationState.GetAuthenticationStateAsync();
+        if (auth.User.Identity?.IsAuthenticated != true) return;
+        try
+        {
+            _apiVersion = await ApiVersion.GetReleaseVersionAsync();
+        }
+        catch (ApiAuthenticationException ex) when (ex.SessionExpired)
+        {
+            _apiVersion = "Session expired";
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or ApiAuthenticationException)
+        {
+            // No credential details in the log or UI.
+            Logger.LogWarning("Unable to retrieve the API version.");
+        }
+        StateHasChanged();
+    }
+}

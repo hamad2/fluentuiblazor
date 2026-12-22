@@ -1,0 +1,77 @@
+<PageTitle>@(SessionExpired ? "Session expired" : "Sign in required")</PageTitle>
+
+<div style="max-width: 960px; margin-inline: auto; padding-block: 24px;">
+
+    <FluentCard Style="width: 100%; padding: clamp(16px, 3vw, 24px);
+        box-sizing: border-box; box-shadow: none;">
+
+        <FluentStack Orientation="Orientation.Vertical"
+                     VerticalGap="12"
+                     HorizontalAlignment="HorizontalAlignment.Stretch">
+
+            <h1 style="margin: 0;">
+                @(SessionExpired ? "Session expired" : "Sign in required")
+            </h1>
+
+            @if (SessionExpired)
+            {
+                <p style="margin: 0;">
+                    Sign in again to continue.
+                </p>
+            }
+
+            <h2 style="margin: 0;">
+                Warning — Collin County computer system
+            </h2>
+
+            <p style="margin: 0;">
+                This computer system is the property of Collin County.
+                It is for authorized use only.
+                By using this system, all users acknowledge notice of,
+                and agree to comply with, the County's Computer Systems
+                and Internet Use Policy (CSUIP).
+            </p>
+
+            <FluentLink Href="https://mycc/resources/Docs/Policies%20%20Procedures/Policies/Computer%20Systems%20and%20Internet%20Use%20Policy.pdf">
+                Read the Computer Systems and Internet Use Policy (CSUIP).
+            </FluentLink>
+
+            <p style="margin: 0;">
+                Unauthorized or improper use of this system may result
+                in administrative disciplinary action,
+                civil charges/criminal penalties, and/or other sanctions
+                as set forth in the County’s CSUIP.
+                By continuing to use this system you indicate your
+                awareness of and consent to these terms
+                and conditions of use.
+            </p>
+
+            <div role="alert"
+                 style="padding: 12px 16px;
+                border: 1px solid var(--colorPaletteYellowBorder2, #c19c00);
+                background: var(--colorPaletteYellowBackground1, #fff4ce);
+                color: var(--colorPaletteYellowForeground2, #664b00);
+                border-radius: 4px;">
+                LOG OFF IMMEDIATELY if you do not agree to the
+                conditions stated in this warning.
+            </div>
+
+            <div>
+                <FluentAnchorButton Href="authentication/login"
+                                    Appearance="ButtonAppearance.Primary"
+                                    ForceLoad="true"
+                                    data-enhance-nav="false">
+                    Sign in
+                </FluentAnchorButton>
+            </div>
+
+        </FluentStack>
+
+    </FluentCard>
+
+</div>
+
+@code {
+    [Parameter]
+    public bool SessionExpired { get; set; }
+}
