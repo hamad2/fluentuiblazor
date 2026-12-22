@@ -1,10 +1,7 @@
 @inherits LayoutComponentBase
 @inject NavigationManager Navigation
+@inject IThemeService ThemeService
 
-<MudThemeProvider Theme="@UiTheme.Theme" IsDarkMode="false" />
-<MudPopoverProvider />
-<MudDialogProvider />
-<MudSnackbarProvider />
 
 <div class="ui-shell">
 <a class="skip-link" href="@(Navigation.Uri.Split('#')[0] + "#main-content")">Skip to main content</a>
@@ -29,3 +26,13 @@
 </main>
 <VersionFooter />
 </div>
+
+<FluentProviders />
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await UiTheme.ApplyAsync(ThemeService);
+    }
+}

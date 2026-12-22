@@ -1,64 +1,45 @@
-<MudStack Spacing="2">
-    <MudText Typo="Typo.h2" HtmlTag="h2">Input controls</MudText>
-    <MudGrid Spacing="3">
-        <MudItem xs="12" sm="6" md="4">
-            <MudTextField T="string" Label="Text field" Variant="Variant.Outlined" @bind-Value="_name" HelperText="Example helper text" Clearable="true" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudNumericField T="int" Label="Numeric field" Variant="Variant.Outlined" @bind-Value="_quantity" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudSelect T="string" Label="Select" Variant="Variant.Outlined" @bind-Value="_category">
-                @foreach (var option in Categories)
-                {
-                    <MudSelectItem T="string" Value="@option">@option</MudSelectItem>
-                }
-            </MudSelect>
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudAutocomplete T="string" Label="Autocomplete" Variant="Variant.Outlined" @bind-Value="_selection" SearchFunc="SearchCategories" Clearable="true" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudDatePicker Label="Date picker" Variant="Variant.Outlined" @bind-Date="_date" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudTextField T="string" Label="Multiline field" Variant="Variant.Outlined" Lines="2" @bind-Value="_description" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudTextField T="string" Label="Required field" Variant="Variant.Outlined" Required="true" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudTextField T="string" Label="Invalid field" Variant="Variant.Outlined" Value="@("Invalid value")" Error="true" ErrorText="Enter a valid value." />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudTextField T="string" Label="Disabled" Variant="Variant.Outlined" Value="@("Unavailable")" Disabled="true" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudTextField T="string" Label="Read-only" Variant="Variant.Outlined" Value="@("Reference value")" ReadOnly="true" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudTextField T="string" Label="Filled variant" Variant="Variant.Filled" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudTextField T="string" Label="Text variant" Variant="Variant.Text" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudCheckBox T="bool" @bind-Value="_checked" Label="Checkbox" Color="Color.Primary" />
-            <MudCheckBox T="bool" Value="true" Label="Disabled checkbox" Disabled="true" />
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudRadioGroup T="string" @bind-Value="_radio">
-                <MudRadio T="string" Value="@("Option A")" Color="Color.Primary">Option A</MudRadio>
-                <MudRadio T="string" Value="@("Option B")" Color="Color.Primary">Option B</MudRadio>
-            </MudRadioGroup>
-        </MudItem>
-        <MudItem xs="12" sm="6" md="4">
-            <MudSwitch T="bool" @bind-Value="_enabled" Color="Color.Primary" Label="Switch" />
-        </MudItem>
-    </MudGrid>
-</MudStack>
+<FluentStack Orientation="Orientation.Vertical" VerticalGap="12" HorizontalAlignment="HorizontalAlignment.Stretch">
+    <h2>Input controls</h2>
+    <div class="sample-grid">
+        <div>
+            <FluentTextInput Label="Text field" @bind-Value="_name" aria-describedby="sample-name-help" Width="100%" />
+            <div id="sample-name-help" class="sample-caption">Example helper text</div>
+            <FluentButton Appearance="ButtonAppearance.Subtle" Size="ButtonSize.Small" OnClick="@(() => _name = string.Empty)">Clear text field</FluentButton>
+        </div>
+        <FluentNumberInput Label="Numeric field" @bind-Value="_quantity" Width="100%" />
+        <FluentSelect TOption="string" TValue="string" Label="Select" Items="@Categories" @bind-Value="_category" Width="100%" />
+        <FluentAutocomplete TOption="string" TValue="string" Label="Autocomplete" Multiple="false"
+                            @bind-SelectedItem="_selection" OnOptionsSearch="SearchCategories"
+                            IconSearch="@SearchIcon" IconDismiss="@ClearIcon" Width="100%" />
+        <FluentDatePicker Label="Date picker" @bind-Value="_date" Width="100%" />
+        <FluentTextArea Label="Multiline field" @bind-Value="_description" Width="100%" />
+        <FluentTextInput Label="Required field" Required="true" Width="100%" />
+        <FluentTextInput Label="Invalid field" Value="@("Invalid value")" Message="Enter a valid value." MessageState="MessageState.Error" Width="100%" aria-invalid="true" />
+        <FluentTextInput Label="Disabled" Value="@("Unavailable")" Disabled="true" Width="100%" />
+        <FluentTextInput Label="Read-only" Value="@("Reference value")" ReadOnly="true" Width="100%" />
+        <FluentTextInput Label="Filled variant" Appearance="TextInputAppearance.FilledLighter" Width="100%" />
+        <FluentTextInput Label="Underline variant" Appearance="TextInputAppearance.Underline" Width="100%" />
+        <div class="sample-options">
+            <FluentCheckbox @bind-Value="_checked" Label="Checkbox" />
+            <FluentCheckbox Value="true" Label="Disabled checkbox" Disabled="true" />
+        </div>
+        <FluentRadioGroup @bind-Value="_radio" Label="Radio options">
+            <FluentRadio Value="@("Option A")" role="radio" aria-checked="@(_radio == "Option A" ? "true" : "false")">Option A</FluentRadio>
+            <FluentRadio Value="@("Option B")" role="radio" aria-checked="@(_radio == "Option B" ? "true" : "false")">Option B</FluentRadio>
+        </FluentRadioGroup>
+        <FluentSwitch @bind-Value="_enabled" Label="Switch" />
+    </div>
+</FluentStack>
 
 @code {
+    // Supply accessible names for the autocomplete's interactive SVG icons.
+    private static readonly Icon SearchIcon = NamedIcon(new Icons.Regular.Size20.Search(), "Search categories");
+    private static readonly Icon ClearIcon = NamedIcon(new Icons.Regular.Size20.Dismiss(), "Clear selection");
+
+    private static Icon NamedIcon(Icon icon, string title) =>
+        new(icon.Name, icon.Variant, icon.Size,
+            $"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" role=\"img\" aria-label=\"{title}\"><title>{title}</title>{icon.Content}</svg>");
+
     private static readonly string[] Categories = ["General", "Administrative", "Public"];
 
     private string _name = "Sample record";
@@ -71,17 +52,10 @@
     private string _radio = "Option A";
     private bool _enabled = true;
 
-    private static Task<IEnumerable<string>> SearchCategories(
-        string? value,
-        CancellationToken cancellationToken)
+    private static void SearchCategories(OptionsSearchEventArgs<string> args)
     {
-        cancellationToken.ThrowIfCancellationRequested();
-
-        IEnumerable<string> matches = string.IsNullOrWhiteSpace(value)
+        args.Items = string.IsNullOrWhiteSpace(args.Text)
             ? Categories
-            : Categories.Where(category =>
-                category.Contains(value, StringComparison.OrdinalIgnoreCase));
-
-        return Task.FromResult(matches);
+            : Categories.Where(category => category.Contains(args.Text, StringComparison.OrdinalIgnoreCase));
     }
 }

@@ -2,7 +2,7 @@ using CCFluentBlazor.Public.UI.Components;
 using CCFluentBlazor.Public.UI.Extensions;
 using CCSecretsManager.Library.Keeper;
 using CollinCounty.Serilog;
-using MudBlazor.Services;
+using Microsoft.FluentUI.AspNetCore.Components;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,7 +22,7 @@ if (builder.Environment.IsEnvironment("Local"))
 
 // ### Application infrastructure
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
-builder.Services.AddMudServices();
+builder.Services.AddFluentUIComponents();
 builder.AddApiClient();
 builder.AddCCSystemStatus();
 builder.Services.AddAttributedServices();

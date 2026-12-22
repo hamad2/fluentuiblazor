@@ -1,35 +1,23 @@
-<MudStack Spacing="2">
-    <MudText Typo="Typo.h2" HtmlTag="h2">Containers</MudText>
-    <MudGrid Spacing="2">
-        <MudItem xs="12" sm="6">
-            <MudPaper Outlined="true" Class="pa-4">
-                <MudText Typo="Typo.h3" HtmlTag="h3">Paper</MudText>
-                <MudText Typo="Typo.body2">Example outlined surface.</MudText>
-            </MudPaper>
-        </MudItem>
-        <MudItem xs="12" sm="6">
-            <MudCard>
-                <MudCardContent>
-                    <MudText Typo="Typo.h3" HtmlTag="h3">Card</MudText>
-                    <MudText Typo="Typo.body2">Example card content.</MudText>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Primary">Details</MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
-    </MudGrid>
-    <MudTabs>
-        <MudTabPanel Text="First tab">
-            <MudText Class="pa-3">First tab content.</MudText>
-        </MudTabPanel>
-        <MudTabPanel Text="Second tab">
-            <MudText Class="pa-3">Second tab content.</MudText>
-        </MudTabPanel>
-    </MudTabs>
-    <MudExpansionPanels>
-        <MudExpansionPanel Text="Expansion panel">
-            <MudText Typo="Typo.body2">Example expanded content.</MudText>
-        </MudExpansionPanel>
-    </MudExpansionPanels>
-</MudStack>
+<FluentStack Orientation="Orientation.Vertical" VerticalGap="12" HorizontalAlignment="HorizontalAlignment.Stretch">
+    <h2>Containers</h2>
+    <div class="sample-grid sample-grid-two">
+        <FluentCard Appearance="CardAppearance.Outline" Class="sample-card">
+            <h3>Outlined surface</h3>
+            <p>Example outlined surface.</p>
+        </FluentCard>
+        <FluentCard Class="sample-card">
+            <h3>Card</h3>
+            <p>Example card content.</p>
+            <FluentButton Appearance="ButtonAppearance.Subtle">Details</FluentButton>
+        </FluentCard>
+    </div>
+    <FluentTabs>
+        <FluentTab Header="First tab"><p class="sample-tab-content">First tab content.</p></FluentTab>
+        <FluentTab Header="Second tab"><p class="sample-tab-content">Second tab content.</p></FluentTab>
+    </FluentTabs>
+    <FluentAccordion>
+        <FluentAccordionItem Header="Expansion panel">
+            <p>Example expanded content.</p>
+        </FluentAccordionItem>
+    </FluentAccordion>
+</FluentStack>

@@ -1,32 +1,29 @@
-@inject ISnackbar Snackbar
+@inject IDialogService Dialogs
+@inject INotificationService Notifications
 
-<MudStack Spacing="2">
-    <MudText Typo="Typo.h2" HtmlTag="h2">Feedback</MudText>
-    <MudAlert Severity="Severity.Success" Variant="Variant.Outlined">Operation completed successfully.</MudAlert>
-    <MudAlert Severity="Severity.Info" Variant="Variant.Outlined">Additional information is available.</MudAlert>
-    <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined">Review the information before continuing.</MudAlert>
-    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined">An error occurred.</MudAlert>
-    <div class="d-flex flex-wrap gap-2">
-        <MudChip T="string" Color="Color.Success" Variant="Variant.Filled">Active</MudChip>
-        <MudChip T="string" Color="Color.Warning" Variant="Variant.Filled">Pending</MudChip>
-        <MudChip T="string" Color="Color.Error" Variant="Variant.Outlined">Failed</MudChip>
-        <MudChip T="string" Color="Color.Info" Variant="Variant.Outlined">Information</MudChip>
+<FluentStack Orientation="Orientation.Vertical" VerticalGap="12" HorizontalAlignment="HorizontalAlignment.Stretch">
+    <h2>Feedback</h2>
+    <FluentMessageBar Intent="MessageBarIntent.Success">Operation completed successfully.</FluentMessageBar>
+    <FluentMessageBar Intent="MessageBarIntent.Info">Additional information is available.</FluentMessageBar>
+    <FluentMessageBar Intent="MessageBarIntent.Warning">Review the information before continuing.</FluentMessageBar>
+    <FluentMessageBar Intent="MessageBarIntent.Error">An error occurred.</FluentMessageBar>
+    <div class="sample-row">
+        <FluentBadge Color="BadgeColor.Success">Active</FluentBadge>
+        <FluentBadge Color="BadgeColor.Warning">Pending</FluentBadge>
+        <FluentBadge Color="BadgeColor.Danger" Appearance="BadgeAppearance.Filled">Failed</FluentBadge>
+        <FluentBadge Color="BadgeColor.Informative" Appearance="BadgeAppearance.Outline">Information</FluentBadge>
     </div>
-    <div class="d-flex flex-wrap gap-2">
-        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="ShowDialogAsync">Show dialog</MudButton>
-        <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="ShowSnackbar">Show snackbar</MudButton>
+    <div class="sample-row">
+        <FluentButton Appearance="ButtonAppearance.Outline" OnClick="ShowDialogAsync">Show dialog</FluentButton>
+        <FluentButton Appearance="ButtonAppearance.Outline" OnClick="ShowNotificationAsync">Show notification</FluentButton>
     </div>
-    <MudMessageBox @ref="_messageBox" Title="Sample dialog" Message="This dialog is a visual sample. No data is changed." YesText="OK" CancelText="Cancel" />
-</MudStack>
+</FluentStack>
 
 @code {
-    private MudMessageBox? _messageBox;
+    private async Task ShowDialogAsync() =>
+        await Dialogs.ShowConfirmationAsync("This dialog is a visual sample. No data is changed.",
+            "Sample dialog", "OK", "Cancel");
 
-    private async Task ShowDialogAsync()
-    {
-        if (_messageBox is not null)
-            await _messageBox.ShowAsync();
-    }
-
-    private void ShowSnackbar() => Snackbar.Add("Sample notification.", Severity.Success);
+    private async Task ShowNotificationAsync() =>
+        await Notifications.ShowSuccessToastAsync("Sample notification.");
 }

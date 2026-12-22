@@ -8,7 +8,8 @@
   </PropertyGroup>
   <ItemGroup>
     <CompilerVisibleProperty Include="InjectioName" />
-    <PackageReference Include="MudBlazor" Version="9.16.0" />
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components" Version="5.1.0" />
+    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="5.1.0" />
     <PackageReference Include="Injectio" Version="6.3.0" PrivateAssets="all" />
     <PackageReference Include="CCSecretsManager.Library" Version="3.0.2" />
     <PackageReference Include="CCSystemStatus" Version="3.0.2" />
@@ -20,4 +21,3 @@
     <ProjectReference Include="../CCFluentBlazor.Branding/CCFluentBlazor.Branding.csproj" />
   </ItemGroup>
 </Project>
-
