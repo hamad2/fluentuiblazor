@@ -23,6 +23,18 @@ body { margin: 0; height: auto; min-height: 100dvh; overflow: auto; }
 .ui-auth a { color: inherit; text-decoration: underline; }
 .ui-auth button { color: inherit; background: transparent; border: 1px solid currentColor; }
 .ui-footer a { color: inherit; text-decoration: underline; }
+/* Dark header and footer surfaces need their own light link states. */
+.ui-header a:visited, .ui-footer a:visited { color: var(--cc-white); }
+.ui-header a:hover, .ui-footer a:hover {
+    color: var(--cc-panel-background);
+    text-decoration: underline;
+    text-decoration-thickness: .12em;
+    text-underline-offset: .15em;
+}
+.ui-header a:active, .ui-footer a:active {
+    color: var(--cc-white);
+    background-color: color-mix(in srgb, var(--cc-white) 15%, transparent);
+}
 .ui-content { flex: 1 0 auto; min-width: 0; width: 100%; max-width: 90rem; margin-inline: auto; padding: 1.5rem; }
 .ui-footer {
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
@@ -89,10 +101,32 @@ h6, .sample-h6 { font-size: var(--cc-h6-font-size); }
 .sample-button.error { --sample-color: var(--cc-error); }
 .sample-button.info { --sample-color: var(--cc-info); }
 .sample-button {
-    --colorBrandBackground: var(--sample-color, var(--cc-blue));
-    --colorBrandForeground1: var(--sample-color, var(--cc-blue));
-    --colorBrandStroke1: var(--sample-color, var(--cc-blue));
+    --sample-color: var(--cc-blue);
+    --sample-hover: color-mix(in srgb, var(--sample-color) 85%, black);
+    --sample-pressed: color-mix(in srgb, var(--sample-color) 72%, black);
+    --sample-text: var(--sample-color);
+    --colorBrandBackground: var(--sample-color);
+    --colorBrandBackgroundHover: var(--sample-hover);
+    --colorBrandBackgroundPressed: var(--sample-pressed);
+    --colorNeutralStroke1Hover: var(--sample-hover);
+    --colorNeutralStroke1Pressed: var(--sample-pressed);
+    --colorSubtleBackgroundHover: color-mix(in srgb, var(--sample-color) 8%, white);
+    --colorSubtleBackgroundPressed: color-mix(in srgb, var(--sample-color) 14%, white);
+    --colorBrandForeground1: var(--sample-color);
+    --colorBrandStroke1: var(--sample-color);
 }
+
+.sample-button[appearance="outline"]:hover,
+.sample-button[appearance="subtle"]:hover {
+    --sample-text: var(--sample-hover);
+    background-color: var(--colorSubtleBackgroundHover);
+}
+.sample-button[appearance="outline"]:active,
+.sample-button[appearance="subtle"]:active {
+    --sample-text: var(--sample-pressed);
+    background-color: var(--colorSubtleBackgroundPressed);
+}
+.ui-content :where(a[href]):active { color: var(--cc-dark-blue); }
 
 @media (max-width: 600px) {
     .ui-header, .ui-content, .ui-footer { padding-inline: 1rem; }
@@ -115,8 +149,8 @@ h6, .sample-h6 { font-size: var(--cc-h6-font-size); }
     text-decoration: none;
 }
 .ui-content a.ui-sign-in-button:hover {
-    background: var(--colorBrandBackgroundHover, var(--cc-blue-accent-01));
+    background: var(--colorBrandBackgroundHover, color-mix(in srgb, var(--cc-blue) 85%, black));
 }
 .ui-content a.ui-sign-in-button:active {
-    background: var(--colorBrandBackgroundPressed, var(--cc-dark-blue));
+    background: var(--colorBrandBackgroundPressed, color-mix(in srgb, var(--cc-blue) 72%, black));
 }

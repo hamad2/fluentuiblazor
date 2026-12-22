@@ -5,6 +5,10 @@ namespace CCFluentBlazor.Admin.UI.Core.Theme
 {
     public static class UiTheme
     {
+        private const string BrandHover = "#22337F";
+        private const string BrandPressed = "#1D2B6A";
+        private const string SurfacePressed = "#DCE6EF";
+
         // Generate Fluent's complete light palette from the exact county brand color.
         public static readonly ThemeSettings Settings = new(
             Color: CountyColors.Blue,
@@ -19,20 +23,20 @@ namespace CCFluentBlazor.Admin.UI.Core.Theme
 
             var brand = theme.Colors.Brand;
             brand.Background = CountyColors.Blue;
-            brand.BackgroundHover = CountyColors.BlueAccent01;
-            brand.BackgroundPressed = CountyColors.DarkBlue;
+            brand.BackgroundHover = BrandHover;
+            brand.BackgroundPressed = BrandPressed;
             brand.BackgroundSelected = CountyColors.NavigationBlue;
             brand.Foreground1 = CountyColors.Blue;
             brand.Foreground2 = CountyColors.DarkBlue;
             brand.ForegroundLink = CountyColors.Link;
-            brand.ForegroundLinkHover = CountyColors.Blue;
-            brand.ForegroundLinkPressed = CountyColors.DarkBlue;
+            brand.ForegroundLinkHover = BrandHover;
+            brand.ForegroundLinkPressed = BrandPressed;
             brand.Stroke1 = CountyColors.Blue;
 
             var compound = theme.Colors.Compound;
             compound.BrandBackground = CountyColors.Blue;
-            compound.BrandBackgroundHover = CountyColors.BlueAccent01;
-            compound.BrandBackgroundPressed = CountyColors.DarkBlue;
+            compound.BrandBackgroundHover = BrandHover;
+            compound.BrandBackgroundPressed = BrandPressed;
             compound.BrandForeground1 = CountyColors.Blue;
             compound.BrandStroke = CountyColors.Blue;
 
@@ -40,13 +44,18 @@ namespace CCFluentBlazor.Admin.UI.Core.Theme
             neutral.Background1 = CountyColors.White;
             neutral.Background2 = CountyColors.LightGrey;
             neutral.Background1Hover = CountyColors.PanelBackground;
+            neutral.Background1Pressed = SurfacePressed;
             neutral.Foreground1 = CountyColors.StandardText;
             neutral.Foreground2 = CountyColors.DarkGrey;
             neutral.ForegroundOnBrand = CountyColors.White;
             neutral.Stroke1 = CountyColors.ControlBorder;
+            neutral.Stroke1Hover = CountyColors.DarkGrey;
+            neutral.Stroke1Pressed = CountyColors.DarkBlue;
             neutral.Stroke2 = CountyColors.PanelBorder;
             neutral.StrokeAccessible = CountyColors.ControlBorder;
             theme.Colors.Stroke.Focus2 = CountyColors.Blue;
+            theme.Colors.Subtle.BackgroundHover = CountyColors.PanelBackground;
+            theme.Colors.Subtle.BackgroundPressed = SurfacePressed;
 
             var status = theme.Colors.Status;
             status.SuccessForeground1 = CountyColors.Success;

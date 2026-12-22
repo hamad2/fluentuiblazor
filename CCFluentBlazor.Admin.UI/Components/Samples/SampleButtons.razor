@@ -6,7 +6,7 @@
         <div class="sample-row">
             @foreach (var (label, color) in Colors)
             {
-                <FluentButton Appearance="@appearance" Class="@($"sample-button {color}")" Color="@(appearance == ButtonAppearance.Primary ? "var(--cc-white)" : "var(--sample-color, var(--cc-blue))")">@label</FluentButton>
+                <FluentButton Appearance="@appearance" Class="@($"sample-button {color}")" Color="@(appearance == ButtonAppearance.Primary ? "var(--cc-white)" : "var(--sample-text, var(--cc-blue))")">@label</FluentButton>
             }
             <FluentButton Appearance="@appearance" Disabled="true">Disabled</FluentButton>
         </div>
