@@ -19,7 +19,8 @@
             <span>@(auth.User.Identity?.Name ?? "Signed in")</span>
             <form method="post" action="authentication/logout" data-enhance="false">
                 <AntiforgeryToken />
-                <FluentButton Type="ButtonType.Submit" Appearance="ButtonAppearance.Outline">Sign out</FluentButton>
+                <FluentButton Type="ButtonType.Submit" Appearance="ButtonAppearance.Outline"
+                              Class="ui-sign-out-button" Color="var(--cc-white)">Sign out</FluentButton>
             </form>
         </Authorized>
         <NotAuthorized><a href="access-warning">Sign in</a></NotAuthorized>

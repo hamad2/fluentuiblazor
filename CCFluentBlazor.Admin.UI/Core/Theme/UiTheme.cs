@@ -47,6 +47,7 @@ namespace CCFluentBlazor.Admin.UI.Core.Theme
             neutral.Background1Pressed = SurfacePressed;
             neutral.Foreground1 = CountyColors.StandardText;
             neutral.Foreground2 = CountyColors.DarkGrey;
+            neutral.ForegroundDisabled = CountyColors.DarkGrey;
             neutral.ForegroundOnBrand = CountyColors.White;
             neutral.Stroke1 = CountyColors.ControlBorder;
             neutral.Stroke1Hover = CountyColors.DarkGrey;
