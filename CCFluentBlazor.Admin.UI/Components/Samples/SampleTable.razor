@@ -1,39 +1,39 @@
-<MudStack Spacing="2">
-    <MudText Typo="Typo.h2" HtmlTag="h2">Table</MudText>
-    <MudTable T="SampleRow" Items="@Rows" Dense="true" Hover="true" Striped="true" RowsPerPage="3">
-        <HeaderContent>
-            <MudTh>ID</MudTh>
-            <MudTh>Name</MudTh>
-            <MudTh>Category</MudTh>
-            <MudTh>Status</MudTh>
-            <MudTh>Actions</MudTh>
-        </HeaderContent>
-        <RowTemplate>
-            <MudTd DataLabel="ID">@context.Id</MudTd>
-            <MudTd DataLabel="Name">@context.Name</MudTd>
-            <MudTd DataLabel="Category">@context.Category</MudTd>
-            <MudTd DataLabel="Status">
-                <MudChip T="string" Size="Size.Small" Color="@context.StatusColor">@context.Status</MudChip>
-            </MudTd>
-            <MudTd DataLabel="Actions">
-                <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small">Details</MudButton>
-            </MudTd>
-        </RowTemplate>
-        <PagerContent>
-            <MudTablePager PageSizeOptions="@(new[] { 3, 5, 10 })" />
-        </PagerContent>
-    </MudTable>
-</MudStack>
+<FluentStack Orientation="Orientation.Vertical" VerticalGap="12" HorizontalAlignment="HorizontalAlignment.Stretch">
+    <h2>Table</h2>
+    <div class="sample-table-scroll" tabindex="0" role="region" aria-label="Sample records">
+        <FluentDataGrid Items="@Rows" Pagination="@_pagination" StripedRows="true" ShowHover="true" RowSize="DataGridRowSize.Small">
+            <PropertyColumn Property="@(row => row.Id)" Title="ID" />
+            <PropertyColumn Property="@(row => row.Name)" Title="Name" />
+            <PropertyColumn Property="@(row => row.Category)" Title="Category" />
+            <TemplateColumn Title="Status">
+                <FluentBadge Color="@context.StatusColor" Size="BadgeSize.Small">@context.Status</FluentBadge>
+            </TemplateColumn>
+            <TemplateColumn Title="Actions">
+                <FluentButton Appearance="ButtonAppearance.Outline" Size="ButtonSize.Small">Details</FluentButton>
+            </TemplateColumn>
+        </FluentDataGrid>
+    </div>
+    <div class="sample-row">
+        <FluentSelect TOption="int" TValue="int" Label="Rows per page" Items="@PageSizes"
+                      Value="@_pagination.ItemsPerPage" ValueChanged="@ChangePageSizeAsync" />
+        <FluentPaginator State="@_pagination" />
+    </div>
+</FluentStack>
 
 @code {
-    private sealed record SampleRow(int Id, string Name, string Category, string Status, Color StatusColor);
+    private sealed record SampleRow(int Id, string Name, string Category, string Status, BadgeColor StatusColor);
 
-    private static readonly SampleRow[] Rows =
-    [
-        new(1001, "Sample record A", "Administrative", "Active", Color.Success),
-        new(1002, "Sample record B", "General", "Pending", Color.Warning),
-        new(1003, "Sample record C", "Public", "Inactive", Color.Default),
-        new(1004, "Sample record D", "General", "Error", Color.Error),
-        new(1005, "Sample record E", "Administrative", "Active", Color.Success)
-    ];
+    private readonly PaginationState _pagination = new() { ItemsPerPage = 3 };
+    private static readonly int[] PageSizes = [3, 5, 10];
+    private static readonly IQueryable<SampleRow> Rows = new SampleRow[]
+    {
+        new(1001, "Sample record A", "Administrative", "Active", BadgeColor.Success),
+        new(1002, "Sample record B", "General", "Pending", BadgeColor.Warning),
+        new(1003, "Sample record C", "Public", "Inactive", BadgeColor.Subtle),
+        new(1004, "Sample record D", "General", "Error", BadgeColor.Danger),
+        new(1005, "Sample record E", "Administrative", "Active", BadgeColor.Success)
+    }.AsQueryable();
+
+    private async Task ChangePageSizeAsync(int size) =>
+        await _pagination.SetItemsPerPageAsync(size);
 }

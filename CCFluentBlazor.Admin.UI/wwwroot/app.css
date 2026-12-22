@@ -6,7 +6,7 @@ html {
     color: var(--cc-standard-text, #202020);
     background: var(--cc-light-grey, #fff);
 }
-body { margin: 0; }
+body { margin: 0; height: auto; min-height: 100dvh; overflow: auto; }
 .ui-shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .ui-header {
     display: flex; align-items: center; justify-content: space-between;
@@ -21,9 +21,9 @@ body { margin: 0; }
 .ui-auth { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; overflow-wrap: anywhere; }
 .ui-auth form { margin: 0; }
 .ui-auth a { color: inherit; text-decoration: underline; }
-.ui-auth button { color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 5px; padding: .35rem .65rem; cursor: pointer; font: inherit; }
+.ui-auth button { color: inherit; background: transparent; border: 1px solid currentColor; }
 .ui-footer a { color: inherit; text-decoration: underline; }
-.ui-content { flex: 1 0 auto; min-width: 0; padding: 1rem 1.5rem; }
+.ui-content { flex: 1 0 auto; min-width: 0; width: 100%; max-width: 90rem; margin-inline: auto; padding: 1.5rem; }
 .ui-footer {
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
     gap: .625rem; min-height: 3rem; padding: .625rem 1.5rem;
@@ -39,59 +39,89 @@ a { color: var(--cc-blue, #0645ad); }
 .ui-header :focus-visible, .ui-footer :focus-visible { outline-color: var(--cc-white, #fff); }
 .skip-link { position: absolute; z-index: 2000; left: .5rem; top: -5rem; padding: .5rem; background: #fff; color: #0645ad; }
 .skip-link:focus { top: .5rem; }
-/* County-specific application styles; a standalone UI keeps the default MudBlazor theme. */
+/* Fluent v5 design tokens mapped to the shared county brand. */
 html.cc-branded body {
+    --fontFamilyBase: var(--cc-font-family);
+    --fontWeightRegular: var(--cc-body-weight);
+    --fontWeightSemibold: var(--cc-button-weight);
+    --colorBrandBackground: var(--cc-blue);
+    --colorBrandBackgroundHover: var(--cc-blue-accent-01);
+    --colorBrandBackgroundPressed: var(--cc-dark-blue);
+    --colorBrandBackgroundSelected: var(--cc-nav-blue);
+    --colorBrandForeground1: var(--cc-blue);
+    --colorBrandForeground2: var(--cc-dark-blue);
+    --colorBrandForegroundLink: var(--cc-link);
+    --colorBrandForegroundLinkHover: var(--cc-blue);
+    --colorBrandForegroundLinkPressed: var(--cc-dark-blue);
+    --colorBrandStroke1: var(--cc-blue);
+    --colorCompoundBrandBackground: var(--cc-blue);
+    --colorCompoundBrandBackgroundHover: var(--cc-blue-accent-01);
+    --colorCompoundBrandBackgroundPressed: var(--cc-dark-blue);
+    --colorCompoundBrandForeground1: var(--cc-blue);
+    --colorCompoundBrandStroke: var(--cc-blue);
+    --colorNeutralBackground1: var(--cc-white);
+    --colorNeutralBackground2: var(--cc-light-grey);
+    --colorNeutralForeground1: var(--cc-standard-text);
+    --colorNeutralForeground2: var(--cc-dark-grey);
+    --colorNeutralStroke1: var(--cc-control-border);
+    --colorNeutralStroke2: var(--cc-panel-border);
+    --colorStrokeFocus2: var(--cc-blue);
+    --borderRadiusMedium: 5px;
     font-family: var(--cc-font-family);
     font-size: var(--cc-body1-font-size);
-    font-weight: var(--cc-body-weight);
     line-height: var(--cc-body-line-height);
     color: var(--cc-standard-text);
+    background: var(--cc-light-grey);
 }
 
-html.cc-branded :where(h1, h2, h3, h4, h5, h6):not(.mud-typography) {
-    font-family: var(--cc-font-family);
+:where(h1,h2,h3,h4,h5,h6,.sample-h1,.sample-h2,.sample-h3,.sample-h4,.sample-h5,.sample-h6) {
     font-weight: var(--cc-heading-weight);
     line-height: var(--cc-heading-line-height);
+    margin: 0 0 .5rem;
 }
-html.cc-branded :where(h1:not(.mud-typography)) { font-size: var(--cc-h1-font-size); }
-html.cc-branded :where(h2:not(.mud-typography)) { font-size: var(--cc-h2-font-size); }
-html.cc-branded :where(h3:not(.mud-typography)) { font-size: var(--cc-h3-font-size); }
-html.cc-branded :where(h4:not(.mud-typography)) { font-size: var(--cc-h4-font-size); }
-html.cc-branded :where(h5:not(.mud-typography)) { font-size: var(--cc-h5-font-size); }
-html.cc-branded :where(h6:not(.mud-typography)) { font-size: var(--cc-h6-font-size); }
-html.cc-branded :where(h1, .mud-typography-h1) { color: var(--cc-dark-blue); }
+h1, .sample-h1 { font-size: var(--cc-h1-font-size); color: var(--cc-dark-blue); }
+h2, .sample-h2 { font-size: var(--cc-h2-font-size); }
+h3, .sample-h3 { font-size: var(--cc-h3-font-size); }
+h4, .sample-h4 { font-size: var(--cc-h4-font-size); }
+h5, .sample-h5 { font-size: var(--cc-h5-font-size); }
+h6, .sample-h6 { font-size: var(--cc-h6-font-size); }
 
-html.cc-branded .ui-content :where(a[href]:not([class]), a.mud-link.mud-primary-text, a.cc-content-link) {
-    color: var(--cc-link);
-    text-decoration: underline;
-}
-html.cc-branded .ui-content :where(a[href]:not([class]), a.mud-link.mud-primary-text, a.cc-content-link):visited {
-    color: var(--cc-visited-link);
-}
-html.cc-branded .ui-content :where(a[href]:not([class]), a.mud-link.mud-primary-text, a.cc-content-link):hover {
-    color: var(--cc-blue);
-}
+.ui-content p { margin-block: 0 .75rem; }
+.ui-content :where(a[href]) { color: var(--cc-link); }
+.ui-content :where(a[href]):visited { color: var(--cc-visited-link); }
+.ui-content :where(a[href]):hover { color: var(--cc-blue); }
+.samples-title, .samples-description { margin: 0; }
 
-/* MudBlazor's primary text utility may use !important. Restrict the override
-   to ordinary primary MudLink components, not buttons or other semantic colors. */
-html.cc-branded .ui-content a.mud-link.mud-primary-text {
-    color: var(--cc-link) !important;
-}
-html.cc-branded .ui-content a.mud-link.mud-primary-text:visited {
-    color: var(--cc-visited-link) !important;
-}
-html.cc-branded .ui-content a.mud-link.mud-primary-text:hover {
-    color: var(--cc-blue) !important;
-}
+.sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; align-items: start; }
+.sample-grid-two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.sample-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .75rem; }
+.sample-card { width: 100%; min-width: 0; padding: 1rem; }
+.sample-swatch { width: 100%; min-width: 0; padding: .5rem; }
+.sample-swatch span { font-size: var(--cc-body2-font-size); }
+.sample-options { display: grid; gap: .5rem; }
+.sample-table-scroll { overflow-x: auto; max-width: 100%; background: var(--cc-white); }
+.sample-table-scroll table { min-width: 40rem; }
+.sample-tab-content { padding: 1rem; }
+.sample-body-small { font-size: var(--cc-body2-font-size); }
+.sample-caption { font-size: var(--cc-caption-font-size); }
+.sample-overline { font-size: var(--cc-caption-font-size); text-transform: uppercase; letter-spacing: .06em; }
+.sample-button-text { font-weight: var(--cc-button-weight); }
+.sample-secondary { color: var(--cc-dark-grey); }
 
-/* Use the theme's table palette; only the header treatment needs a CSS rule. */
-html.cc-branded .mud-table-head th.mud-table-cell {
-    background-color: var(--cc-light-grey);
-    color: var(--cc-standard-text);
-    font-weight: var(--cc-button-weight);
+.sample-button.secondary { --sample-color: var(--cc-nav-blue); }
+.sample-button.success { --sample-color: var(--cc-success); }
+.sample-button.warning { --sample-color: var(--cc-warning); }
+.sample-button.error { --sample-color: var(--cc-error); }
+.sample-button.info { --sample-color: var(--cc-info); }
+.sample-button {
+    --colorBrandBackground: var(--sample-color, var(--cc-blue));
+    --colorBrandForeground1: var(--sample-color, var(--cc-blue));
+    --colorBrandStroke1: var(--sample-color, var(--cc-blue));
 }
 
 @media (max-width: 600px) {
     .ui-header, .ui-content, .ui-footer { padding-inline: 1rem; }
     .ui-logo { width: 3rem; height: 3rem; }
+    .sample-swatches { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
 }

@@ -1,28 +1,32 @@
-<MudStack Spacing="2">
-    <MudText Typo="Typo.h2" HtmlTag="h2">Buttons and icons</MudText>
-    @foreach (var variant in Variants)
+<FluentStack Orientation="Orientation.Vertical" VerticalGap="12" HorizontalAlignment="HorizontalAlignment.Stretch">
+    <h2>Buttons and icons</h2>
+    @foreach (var appearance in Appearances)
     {
-        <MudText Typo="Typo.subtitle2">@variant</MudText>
-        <div class="d-flex flex-wrap gap-2">
-            @foreach (var color in Colors)
+        <h3>@appearance</h3>
+        <div class="sample-row">
+            @foreach (var (label, color) in Colors)
             {
-                <MudButton Variant="@variant" Color="@color">@color</MudButton>
+                <FluentButton Appearance="@appearance" Class="@($"sample-button {color}")" Color="@(appearance == ButtonAppearance.Primary ? "var(--cc-white)" : "var(--sample-color, var(--cc-blue))")">@label</FluentButton>
             }
-            <MudButton Variant="@variant" Disabled="true">Disabled</MudButton>
+            <FluentButton Appearance="@appearance" Disabled="true">Disabled</FluentButton>
         </div>
     }
-    <MudText Typo="Typo.subtitle2">Icons and sizes</MudText>
-    <div class="d-flex flex-wrap align-center gap-2">
-        <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small" StartIcon="@Icons.Material.Filled.Add">Small</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Save">Save</MudButton>
-        <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large">Large</MudButton>
-        <MudIconButton Icon="@Icons.Material.Filled.Edit" Color="Color.Primary" aria-label="Sample edit button" />
-        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" aria-label="Sample delete button" />
-        <MudIconButton Icon="@Icons.Material.Filled.Edit" Disabled="true" aria-label="Disabled edit button" />
+    <h3>Icons and sizes</h3>
+    <div class="sample-row">
+        <FluentButton Appearance="ButtonAppearance.Outline" Size="ButtonSize.Small" IconStart="@(new Icons.Regular.Size16.Add())">Small</FluentButton>
+        <FluentButton Appearance="ButtonAppearance.Primary" IconStart="@(new Icons.Regular.Size20.Save())">Save</FluentButton>
+        <FluentButton Appearance="ButtonAppearance.Outline" Size="ButtonSize.Large">Large</FluentButton>
+        <FluentButton IconOnly="true" IconStart="@(new Icons.Regular.Size20.Edit())" aria-label="Sample edit button" />
+        <FluentButton IconOnly="true" IconStart="@(new Icons.Regular.Size20.Delete())" Class="sample-button error" aria-label="Sample delete button" />
+        <FluentButton IconOnly="true" IconStart="@(new Icons.Regular.Size20.Edit())" Disabled="true" aria-label="Disabled edit button" />
     </div>
-</MudStack>
+</FluentStack>
 
 @code {
-    private static readonly Variant[] Variants = [Variant.Filled, Variant.Outlined, Variant.Text];
-    private static readonly Color[] Colors = [Color.Primary, Color.Secondary, Color.Success, Color.Warning, Color.Error, Color.Info];
+    private static readonly ButtonAppearance[] Appearances = [ButtonAppearance.Primary, ButtonAppearance.Outline, ButtonAppearance.Subtle];
+    private static readonly (string Label, string Color)[] Colors =
+    [
+        ("Primary", "primary"), ("Secondary", "secondary"), ("Success", "success"),
+        ("Warning", "warning"), ("Error", "error"), ("Info", "info")
+    ];
 }

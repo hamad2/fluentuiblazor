@@ -1,10 +1,6 @@
 @inherits LayoutComponentBase
 @inject NavigationManager Navigation
 
-@* <MudThemeProvider Theme="@UiTheme.Theme" IsDarkMode="false" />
-<MudPopoverProvider />
-<MudDialogProvider />
-<MudSnackbarProvider /> *@
 
 <div class="ui-shell">
 <a class="skip-link" href="@(Navigation.Uri.Split('#')[0] + "#main-content")">Skip to main content</a>
@@ -22,7 +18,7 @@
             <span>@(auth.User.Identity?.Name ?? "Signed in")</span>
             <form method="post" action="authentication/logout" data-enhance="false">
                 <AntiforgeryToken />
-                <button type="submit">Sign out</button>
+                <FluentButton Type="ButtonType.Submit" Appearance="ButtonAppearance.Outline">Sign out</FluentButton>
             </form>
         </Authorized>
         <NotAuthorized><a href="access-warning">Sign in</a></NotAuthorized>
